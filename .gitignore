@@ -5,3 +5,4 @@ milestone3/.env
 __pycache__/
 .idea/
 .vscode/
+.playwright-mcp/
