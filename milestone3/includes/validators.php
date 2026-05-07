@@ -65,3 +65,65 @@ function validate_treatment(array $in): array {
     [$desc, $e2] = v_str($in['TreatmentDescription'] ?? null, 'TreatmentDescription', 200);    if ($e2) $errors['TreatmentDescription'] = $e2;
     return [['TreatmentID' => $id, 'TreatmentDescription' => $desc], $errors];
 }
+
+function validate_ward(array $in): array {
+    $errors = [];
+    [$name, $e1] = v_str($in['WardName']    ?? null, 'WardName', 50);                              if ($e1) $errors['WardName'] = $e1;
+    [$sp,   $e2] = v_fk ($in['SpecialtyID'] ?? null, 'SpecialtyID', 'SPECIALTY', 'SpecialtyID');  if ($e2) $errors['SpecialtyID'] = $e2;
+    return [['WardName' => $name, 'SpecialtyID' => $sp], $errors];
+}
+
+function validate_bed(array $in): array {
+    $errors = [];
+    [$no,   $e1] = v_int($in['BedNo']    ?? null, 'BedNo');                          if ($e1) $errors['BedNo'] = $e1;
+    [$ward, $e2] = v_fk ($in['WardName'] ?? null, 'WardName', 'WARD', 'WardName');   if ($e2) $errors['WardName'] = $e2;
+    return [['BedNo' => $no, 'WardName' => $ward], $errors];
+}
+
+function validate_care_unit(array $in): array {
+    $errors = [];
+    [$no,   $e1] = v_int($in['CareUnitNo']       ?? null, 'CareUnitNo');                                 if ($e1) $errors['CareUnitNo'] = $e1;
+    [$ward, $e2] = v_fk ($in['WardName']         ?? null, 'WardName', 'WARD', 'WardName');               if ($e2) $errors['WardName'] = $e2;
+    [$head, $e3] = v_fk ($in['HeadNurseStaffNo'] ?? null, 'HeadNurseStaffNo', 'NURSE', 'StaffNo', false); if ($e3) $errors['HeadNurseStaffNo'] = $e3;
+    return [['CareUnitNo' => $no, 'WardName' => $ward, 'HeadNurseStaffNo' => $head], $errors];
+}
+
+function validate_consultant(array $in): array {
+    $errors = [];
+    [$id, $e1] = v_int($in['StaffNo']     ?? null, 'StaffNo');                                       if ($e1) $errors['StaffNo'] = $e1;
+    [$fn, $e2] = v_str($in['FName']       ?? null, 'FName', 50);                                     if ($e2) $errors['FName'] = $e2;
+    [$ln, $e3] = v_str($in['LName']       ?? null, 'LName', 50);                                     if ($e3) $errors['LName'] = $e3;
+    [$sp, $e4] = v_fk ($in['SpecialtyID'] ?? null, 'SpecialtyID', 'SPECIALTY', 'SpecialtyID');       if ($e4) $errors['SpecialtyID'] = $e4;
+    return [['StaffNo' => $id, 'FName' => $fn, 'LName' => $ln, 'SpecialtyID' => $sp], $errors];
+}
+
+function validate_doctor(array $in): array {
+    $errors = [];
+    [$id,  $e1] = v_int($in['StaffNo']           ?? null, 'StaffNo');                                      if ($e1) $errors['StaffNo'] = $e1;
+    [$fn,  $e2] = v_str($in['FName']             ?? null, 'FName', 50);                                    if ($e2) $errors['FName'] = $e2;
+    [$ln,  $e3] = v_str($in['LName']             ?? null, 'LName', 50);                                    if ($e3) $errors['LName'] = $e3;
+    [$pos, $e4] = v_in ($in['Position']          ?? null, 'Position', ['s','jh','sh','ar','r']);           if ($e4) $errors['Position'] = $e4;
+    [$cs,  $e5] = v_fk ($in['ConsultantStaffNo'] ?? null, 'ConsultantStaffNo', 'CONSULTANT', 'StaffNo');   if ($e5) $errors['ConsultantStaffNo'] = $e5;
+    [$dj,  $e6] = v_date($in['DateJoinedTeam']   ?? null, 'DateJoinedTeam', false);                        if ($e6) $errors['DateJoinedTeam'] = $e6;
+    return [['StaffNo' => $id, 'FName' => $fn, 'LName' => $ln, 'Position' => $pos,
+             'ConsultantStaffNo' => $cs, 'DateJoinedTeam' => $dj], $errors];
+}
+
+function validate_nurse(array $in): array {
+    $errors = [];
+    [$id,  $e1] = v_int($in['StaffNo']    ?? null, 'StaffNo');                                                 if ($e1) $errors['StaffNo'] = $e1;
+    [$fn,  $e2] = v_str($in['FName']      ?? null, 'FName', 50);                                               if ($e2) $errors['FName'] = $e2;
+    [$ln,  $e3] = v_str($in['LName']      ?? null, 'LName', 50);                                               if ($e3) $errors['LName'] = $e3;
+    [$pos, $e4] = v_in ($in['Position']   ?? null, 'Position', ['day_sister','night_sister','staff_nurse','non_registered']); if ($e4) $errors['Position'] = $e4;
+    [$wd,  $e5] = v_fk ($in['WardName']   ?? null, 'WardName', 'WARD', 'WardName');                            if ($e5) $errors['WardName'] = $e5;
+    [$cu,  $e6] = v_fk ($in['CareUnitNo'] ?? null, 'CareUnitNo', 'CARE_UNIT', 'CareUnitNo');                   if ($e6) $errors['CareUnitNo'] = $e6;
+    if (!$e5 && !$e6) {
+        $stmt = db()->prepare("SELECT WardName FROM CARE_UNIT WHERE CareUnitNo = ?");
+        $stmt->execute([$cu]);
+        $r = $stmt->fetch();
+        if ($r && $r['WardName'] !== $wd) {
+            $errors['CareUnitNo'] = 'Care unit does not belong to the selected ward';
+        }
+    }
+    return [['StaffNo' => $id, 'FName' => $fn, 'LName' => $ln, 'Position' => $pos, 'WardName' => $wd, 'CareUnitNo' => $cu], $errors];
+}
