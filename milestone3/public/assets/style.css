@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; font: 14px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; color: #222; background: #f7f8fa; }
+.topnav { background: #163a5f; color: #fff; padding: 8px 16px; display: flex; gap: 24px; align-items: center; }
+.topnav .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+.topnav nav { display: flex; gap: 16px; }
+.topnav details { position: relative; }
+.topnav summary { cursor: pointer; list-style: none; padding: 4px 8px; }
+.topnav details[open] > a { display: block; }
+.topnav details a { color: #163a5f; background: #fff; padding: 4px 12px; text-decoration: none; display: block; border-bottom: 1px solid #eee; min-width: 220px; }
+.topnav details[open] { position: absolute; }
+.topnav details[open] summary { background: rgba(255,255,255,0.1); }
+.topnav details[open] a { box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+.topnav details > a:first-of-type { margin-top: 4px; }
+.topnav details a:hover { background: #e8f0fa; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+h1 { margin: 0 0 16px; font-size: 22px; }
+h2 { margin: 24px 0 8px; font-size: 18px; }
+table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+th, td { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+th { background: #eef2f7; font-weight: 600; }
+tr:hover td { background: #fafbfd; }
+form { background: #fff; padding: 16px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.06); max-width: 640px; }
+form.inline { display: inline; box-shadow: none; padding: 0; background: transparent; }
+label { display: block; margin-top: 12px; font-weight: 600; }
+input[type=text], input[type=number], input[type=date], select, textarea {
+  width: 100%; padding: 6px 8px; border: 1px solid #cfd6df; border-radius: 4px; font: inherit;
+}
+.btn, button.btn { display: inline-block; background: #163a5f; color: #fff; padding: 8px 14px; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #1f4f80; }
+.btn-secondary { display: inline-block; background: #e3e8ee; color: #163a5f; padding: 8px 14px; border-radius: 4px; text-decoration: none; }
+.link-btn { background: none; border: 0; color: #b22; cursor: pointer; padding: 0; text-decoration: underline; font: inherit; }
+.actions a { margin-right: 8px; }
+.error { color: #b22; font-size: 12px; margin-top: 2px; display: block; }
+.error-banner { background: #fde8e8; color: #b22; padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+.flash { padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+.flash-success { background: #e6f6e9; color: #1f5f2c; }
+.flash-error { background: #fde8e8; color: #b22; }
+.bottom { text-align: center; color: #888; padding: 24px; }
+details.sql { margin-top: 16px; background: #fff; padding: 8px 12px; border-radius: 4px; }
+details.sql pre { background: #1f2532; color: #d6e1f0; padding: 12px; border-radius: 4px; overflow-x: auto; }
+.kv { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; background: #fff; padding: 12px 16px; border-radius: 4px; }
+.kv dt { font-weight: 600; color: #555; }
