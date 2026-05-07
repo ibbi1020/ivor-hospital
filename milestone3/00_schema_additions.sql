@@ -1,0 +1,34 @@
+USE IVORHospital;
+GO
+
+-- 1. Patient.DateAdmitted
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_NAME = 'PATIENT' AND COLUMN_NAME = 'DateAdmitted'
+)
+    ALTER TABLE PATIENT ADD DateAdmitted DATE NULL;
+GO
+
+-- 2. Doctor.DateJoinedTeam
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_NAME = 'DOCTOR' AND COLUMN_NAME = 'DateJoinedTeam'
+)
+    ALTER TABLE DOCTOR ADD DateJoinedTeam DATE NULL;
+GO
+
+-- 3. DOCTOR_PREV_EXPERIENCE
+IF NOT EXISTS (
+    SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'DOCTOR_PREV_EXPERIENCE'
+)
+    CREATE TABLE DOCTOR_PREV_EXPERIENCE (
+        StaffNo       INT          NOT NULL,
+        FromDate      DATE         NOT NULL,
+        ToDate        DATE         NOT NULL,
+        Position      VARCHAR(50)  NOT NULL,
+        Establishment VARCHAR(100) NOT NULL,
+        CONSTRAINT PK_DocPrevExp PRIMARY KEY (StaffNo, FromDate, Position, Establishment),
+        CONSTRAINT FK_DocPrevExp_Doctor FOREIGN KEY (StaffNo) REFERENCES DOCTOR(StaffNo),
+        CONSTRAINT CK_DocPrevExp_Dates CHECK (FromDate <= ToDate)
+    );
+GO
