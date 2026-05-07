@@ -44,3 +44,10 @@ function v_fk(mixed $raw, string $field, string $table, string $key_col, bool $r
     if (!$stmt->fetch()) return [null, "$field references a non-existent record"];
     return [$raw, null];
 }
+
+function validate_specialty(array $in): array {
+    $errors = [];
+    [$id,   $e1] = v_int($in['SpecialtyID']   ?? null, 'SpecialtyID');   if ($e1) $errors['SpecialtyID']   = $e1;
+    [$name, $e2] = v_str($in['SpecialtyName'] ?? null, 'SpecialtyName', 100); if ($e2) $errors['SpecialtyName'] = $e2;
+    return [['SpecialtyID' => $id, 'SpecialtyName' => $name], $errors];
+}
