@@ -51,3 +51,17 @@ function validate_specialty(array $in): array {
     [$name, $e2] = v_str($in['SpecialtyName'] ?? null, 'SpecialtyName', 100); if ($e2) $errors['SpecialtyName'] = $e2;
     return [['SpecialtyID' => $id, 'SpecialtyName' => $name], $errors];
 }
+
+function validate_complaint(array $in): array {
+    $errors = [];
+    [$id,   $e1] = v_int($in['ComplaintID']   ?? null, 'ComplaintID');         if ($e1) $errors['ComplaintID'] = $e1;
+    [$name, $e2] = v_str($in['ComplaintName'] ?? null, 'ComplaintName', 100);  if ($e2) $errors['ComplaintName'] = $e2;
+    return [['ComplaintID' => $id, 'ComplaintName' => $name], $errors];
+}
+
+function validate_treatment(array $in): array {
+    $errors = [];
+    [$id,   $e1] = v_int($in['TreatmentID']          ?? null, 'TreatmentID');                  if ($e1) $errors['TreatmentID'] = $e1;
+    [$desc, $e2] = v_str($in['TreatmentDescription'] ?? null, 'TreatmentDescription', 200);    if ($e2) $errors['TreatmentDescription'] = $e2;
+    return [['TreatmentID' => $id, 'TreatmentDescription' => $desc], $errors];
+}
