@@ -40,3 +40,18 @@ details.sql { margin-top: 16px; background: #fff; padding: 8px 12px; border-radi
 details.sql pre { background: #1f2532; color: #d6e1f0; padding: 12px; border-radius: 4px; overflow-x: auto; }
 .kv { display: grid; grid-template-columns: 180px 1fr; gap: 4px 12px; background: #fff; padding: 12px 16px; border-radius: 4px; }
 .kv dt { font-weight: 600; color: #555; }
+.combo { position: relative; }
+.combo .combo-input { width: 100%; padding: 6px 8px; border: 1px solid #cfd6df; border-radius: 4px; font: inherit; background: #fff; }
+.combo .combo-list {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+  margin: 2px 0 0; padding: 0; list-style: none;
+  max-height: 240px; overflow-y: auto;
+  background: #fff; border: 1px solid #cfd6df; border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+.combo .combo-list[hidden] { display: none; }
+.combo .combo-list li { padding: 6px 10px; cursor: pointer; }
+.combo .combo-list li:hover, .combo .combo-list li.active { background: #e8f0fa; }
+.combo .combo-list li[hidden] { display: none; }
+.combo .combo-list .combo-empty { color: #888; cursor: default; padding: 6px 10px; }
+.combo .combo-list .combo-empty:hover { background: transparent; }

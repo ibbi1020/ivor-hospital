@@ -77,6 +77,23 @@ function fetch_options(string $sql, array $params = []): array {
     return $stmt->fetchAll();
 }
 
+/** Render a searchable combobox. Options are [value, label] pairs. JS in footer activates the behaviour. */
+function searchable_combobox(string $name, array $options, mixed $current = null, string $placeholder = 'Search...'): string {
+    $current_label = '';
+    foreach ($options as $o) {
+        if ((string)$o[0] === (string)$current) { $current_label = (string)$o[1]; break; }
+    }
+    $out  = '<div class="combo" data-name="' . h($name) . '">';
+    $out .= '<input type="text" class="combo-input" placeholder="' . h($placeholder) . '" autocomplete="off" value="' . h($current_label) . '">';
+    $out .= '<input type="hidden" name="' . h($name) . '" value="' . h($current ?? '') . '">';
+    $out .= '<ul class="combo-list" hidden>';
+    foreach ($options as $o) {
+        $out .= '<li data-value="' . h($o[0]) . '">' . h($o[1]) . '</li>';
+    }
+    $out .= '</ul></div>';
+    return $out;
+}
+
 function select_field(string $name, array $options, mixed $current = null, bool $allow_blank = false): string {
     $out = '<select name="' . h($name) . '" id="' . h($name) . '">';
     if ($allow_blank) $out .= '<option value="">— none —</option>';

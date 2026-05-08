@@ -3,11 +3,15 @@ require_once __DIR__ . '/../../includes/db.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 
 $id = $_GET['id'] ?? null;
-if ($id === null) {
+if ($id === null || $id === '') {
+    $patients = fetch_options("SELECT PatientNo, FName, LName FROM PATIENT ORDER BY PatientNo");
+    $opts = array_map(fn($r) => [$r['PatientNo'], $r['PatientNo'].' — '.$r['FName'].' '.$r['LName']], $patients);
     require __DIR__ . '/../../includes/header.php'; ?>
     <h1>Patient Record</h1>
     <form method="get">
-      <label>Patient No <input type="number" name="id" required></label>
+      <label>Patient
+        <?= searchable_combobox('id', $opts, null, 'Type a patient name or ID...') ?>
+      </label>
       <p style="margin-top:16px;"><button class="btn" type="submit">Open</button></p>
     </form>
     <?php require __DIR__ . '/../../includes/footer.php'; exit;

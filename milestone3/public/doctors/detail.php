@@ -5,11 +5,15 @@ require_once __DIR__ . '/../../includes/helpers.php';
 $pdo = db();
 $id = $_GET['id'] ?? null;
 
-if ($id === null) {
+if ($id === null || $id === '') {
+    $doctors = $pdo->query("SELECT StaffNo, FName, LName, Position FROM DOCTOR ORDER BY StaffNo")->fetchAll();
+    $opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['FName'].' '.$r['LName'].' ('.position_label($r['Position']).')'], $doctors);
     require __DIR__ . '/../../includes/header.php'; ?>
     <h1>Consultant Team Record</h1>
     <form method="get">
-      <label>Doctor Staff No <input type="number" name="id" required></label>
+      <label>Doctor
+        <?= searchable_combobox('id', $opts, null, 'Type a doctor name or ID...') ?>
+      </label>
       <p style="margin-top:16px;"><button class="btn" type="submit">Open</button></p>
     </form>
     <?php require __DIR__ . '/../../includes/footer.php'; exit;
