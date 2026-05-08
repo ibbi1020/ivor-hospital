@@ -15,7 +15,7 @@ require __DIR__ . '/../../includes/header.php';
       <tr>
         <td><?= h($r['StaffNo']) ?></td>
         <td><?= h($r['FName'] . ' ' . $r['LName']) ?></td>
-        <td><?= h($r['Position']) ?></td>
+        <td><?= h(position_label($r['Position'])) ?></td>
         <td><?= h($r['WardName']) ?></td>
         <td><?= h($r['CareUnitNo']) ?></td>
         <td class="actions">

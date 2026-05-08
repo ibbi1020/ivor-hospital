@@ -5,8 +5,8 @@ $cus = fetch_options("SELECT CareUnitNo, WardName FROM CARE_UNIT ORDER BY CareUn
 $cu_opts = array_map(fn($r) => [$r['CareUnitNo'], '#'.$r['CareUnitNo'].' — '.$r['WardName']], $cus);
 $beds = fetch_options("SELECT BedNo, WardName FROM BED ORDER BY BedNo");
 $bed_opts = array_map(fn($r) => [$r['BedNo'], $r['BedNo'].' — '.$r['WardName']], $beds);
-$doctors = fetch_options("SELECT StaffNo, FName + ' ' + LName + ' (' + Position + ')' AS L FROM DOCTOR ORDER BY StaffNo");
-$doc_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], $doctors);
+$doctors = fetch_options("SELECT StaffNo, FName, LName, Position FROM DOCTOR ORDER BY StaffNo");
+$doc_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['FName'].' '.$r['LName'].' ('.position_label($r['Position']).')'], $doctors);
 $today = date('Y-m-d');
 ?>
 <form method="post">

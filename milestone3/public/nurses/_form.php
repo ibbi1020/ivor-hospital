@@ -3,7 +3,7 @@ $wards = fetch_options("SELECT WardName FROM WARD ORDER BY WardName");
 $ward_opts = array_map(fn($r) => [$r['WardName'], $r['WardName']], $wards);
 $cus = fetch_options("SELECT CareUnitNo, WardName FROM CARE_UNIT ORDER BY CareUnitNo");
 $cu_opts = array_map(fn($r) => [$r['CareUnitNo'], '#'.$r['CareUnitNo'].' — '.$r['WardName']], $cus);
-$pos_opts = [['day_sister','day sister'],['night_sister','night sister'],['staff_nurse','staff nurse'],['non_registered','non-registered']];
+$pos_opts = [['day_sister','Day Sister'],['night_sister','Night Sister'],['staff_nurse','Staff Nurse'],['non_registered','Non-Registered Nurse']];
 ?>
 <form method="post">
   <label>Staff No

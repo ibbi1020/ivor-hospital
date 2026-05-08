@@ -18,7 +18,7 @@ require __DIR__ . '/../../includes/header.php';
       <tr>
         <td><?= h($r['StaffNo']) ?></td>
         <td><?= h($r['FName'] . ' ' . $r['LName']) ?></td>
-        <td><?= h($r['Position']) ?></td>
+        <td><?= h(position_label($r['Position'])) ?></td>
         <td><?= h($r['ConsultantName']) ?></td>
         <td><?= h(as_date($r['DateJoinedTeam']) ?? '—') ?></td>
         <td class="actions">

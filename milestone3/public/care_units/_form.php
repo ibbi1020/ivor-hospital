@@ -1,8 +1,8 @@
 <?php
 $wards = fetch_options("SELECT WardName FROM WARD ORDER BY WardName");
 $ward_opts = array_map(fn($r) => [$r['WardName'], $r['WardName']], $wards);
-$nurses = fetch_options("SELECT StaffNo, FName + ' ' + LName + ' (' + Position + ')' AS L FROM NURSE ORDER BY StaffNo");
-$nurse_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], $nurses);
+$nurses = fetch_options("SELECT StaffNo, FName, LName, Position FROM NURSE ORDER BY StaffNo");
+$nurse_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['FName'].' '.$r['LName'].' ('.position_label($r['Position']).')'], $nurses);
 ?>
 <form method="post">
   <label>Care Unit No

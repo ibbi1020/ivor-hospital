@@ -29,7 +29,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
       <td><?= h($r['DoctorID']) ?> — <?= h($r['Doctor']) ?></td>
       <td><?= h(as_date($r['FromDate']) ?? '—') ?></td>
       <td><?= h(as_date($r['ToDate']) ?? '—') ?></td>
-      <td><?= h($r['PrevPosition'] ?? '—') ?></td>
+      <td><?= h($r['PrevPosition'] ? position_label($r['PrevPosition']) : '—') ?></td>
       <td><?= h($r['Establishment'] ?? '—') ?></td>
     </tr>
   <?php endforeach ?>

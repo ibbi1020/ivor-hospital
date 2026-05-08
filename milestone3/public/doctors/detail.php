@@ -32,15 +32,13 @@ $pr = $pdo->prepare("SELECT ReviewDate, Grade FROM PERFORMANCE_REVIEW WHERE Doct
 $pr->execute([$id]);
 $reviews = $pr->fetchAll();
 
-$position_label = ['s'=>'student','jh'=>'junior houseman','sh'=>'senior houseman','ar'=>'assistant registrar','r'=>'registrar'][$d['Position']] ?? $d['Position'];
-
 require __DIR__ . '/../../includes/header.php'; ?>
 
 <h1>Consultant Team Record</h1>
 <dl class="kv">
   <dt>Staff No</dt><dd><?= h($d['StaffNo']) ?></dd>
   <dt>Name</dt><dd><?= h($d['FName'] . ' ' . $d['LName']) ?></dd>
-  <dt>Position</dt><dd><?= h($position_label) ?> (<?= h($d['Position']) ?>)</dd>
+  <dt>Position</dt><dd><?= h(position_label($d['Position'])) ?></dd>
   <dt>Date joined team</dt><dd><?= h(as_date($d['DateJoinedTeam']) ?? '—') ?></dd>
   <dt>Consultant</dt><dd><?= h($d['ConsultantName']) ?> (#<?= h($d['ConsultantStaffNo']) ?>)</dd>
 </dl>
@@ -56,7 +54,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
     <tr>
       <td><?= h(as_date($r['FromDate'])) ?></td>
       <td><?= h(as_date($r['ToDate'])) ?></td>
-      <td><?= h($r['Position']) ?></td>
+      <td><?= h(position_label($r['Position'])) ?></td>
       <td><?= h($r['Establishment']) ?></td>
     </tr>
   <?php endforeach ?>

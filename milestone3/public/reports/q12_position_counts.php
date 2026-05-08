@@ -22,7 +22,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
   <thead><tr><th>Position</th><th>Count</th></tr></thead>
   <tbody>
   <?php foreach ($rows as $r): ?>
-    <tr><td><?= h($r['Position']) ?></td><td><?= h($r['PositionCount']) ?></td></tr>
+    <tr><td><?= h(position_label($r['Position'])) ?></td><td><?= h($r['PositionCount']) ?></td></tr>
   <?php endforeach ?>
   </tbody>
 </table>

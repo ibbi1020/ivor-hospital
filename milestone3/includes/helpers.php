@@ -50,6 +50,27 @@ function friendly_db_error(PDOException $e): string {
     return 'Database error: ' . $m;
 }
 
+/** Render doctor / nurse position codes as human-readable labels. Falls back to the raw value. */
+function position_label(?string $code): string {
+    if ($code === null || $code === '') return '';
+    static $map = [
+        // Doctor positions
+        's'              => 'Student',
+        'jh'             => 'Junior Houseman',
+        'sh'             => 'Senior Houseman',
+        'ar'             => 'Assistant Registrar',
+        'r'              => 'Registrar',
+        // Nurse positions
+        'day_sister'     => 'Day Sister',
+        'night_sister'   => 'Night Sister',
+        'staff_nurse'    => 'Staff Nurse',
+        'non_registered' => 'Non-Registered Nurse',
+        // Consultant role label (Q12 emits the literal 'consultant')
+        'consultant'     => 'Consultant',
+    ];
+    return $map[$code] ?? ucwords(str_replace('_', ' ', $code));
+}
+
 function fetch_options(string $sql, array $params = []): array {
     $stmt = db()->prepare($sql);
     $stmt->execute($params);

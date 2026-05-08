@@ -31,7 +31,7 @@ require __DIR__ . '/../../includes/header.php'; ?>
       <td><?= h($r['SpecialtyName']) ?></td>
       <td><?= h($r['DoctorID'] ?? '—') ?></td>
       <td><?= h($r['Doctor'] ?? '— no doctors —') ?></td>
-      <td><?= h($r['Position'] ?? '') ?></td>
+      <td><?= h(position_label($r['Position'] ?? '')) ?></td>
     </tr>
   <?php endforeach ?>
   </tbody>

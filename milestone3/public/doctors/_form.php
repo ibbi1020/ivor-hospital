@@ -1,7 +1,7 @@
 <?php
 $consultants = fetch_options("SELECT StaffNo, FName + ' ' + LName AS L FROM CONSULTANT ORDER BY StaffNo");
 $cons_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], $consultants);
-$pos_opts = [['s','student'],['jh','junior houseman'],['sh','senior houseman'],['ar','assistant registrar'],['r','registrar']];
+$pos_opts = [['s','Student'],['jh','Junior Houseman'],['sh','Senior Houseman'],['ar','Assistant Registrar'],['r','Registrar']];
 ?>
 <form method="post">
   <label>Staff No
