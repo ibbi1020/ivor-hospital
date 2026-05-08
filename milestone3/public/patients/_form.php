@@ -7,6 +7,7 @@ $beds = fetch_options("SELECT BedNo, WardName FROM BED ORDER BY BedNo");
 $bed_opts = array_map(fn($r) => [$r['BedNo'], $r['BedNo'].' — '.$r['WardName']], $beds);
 $doctors = fetch_options("SELECT StaffNo, FName + ' ' + LName + ' (' + Position + ')' AS L FROM DOCTOR ORDER BY StaffNo");
 $doc_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], $doctors);
+$today = date('Y-m-d');
 ?>
 <form method="post">
   <label>Patient No
@@ -22,7 +23,7 @@ $doc_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], 
     <?php if (!empty($errors['LName'])): ?><span class="error"><?= h($errors['LName']) ?></span><?php endif ?>
   </label>
   <label>Date of Birth
-    <input type="date" name="DOB" value="<?= h(as_date($row['DOB'] ?? null) ?? '') ?>" required>
+    <input type="date" name="DOB" value="<?= h(as_date($row['DOB'] ?? null) ?? '') ?>" max="<?= h($today) ?>" required>
     <?php if (!empty($errors['DOB'])): ?><span class="error"><?= h($errors['DOB']) ?></span><?php endif ?>
   </label>
   <label>Address
@@ -46,7 +47,7 @@ $doc_opts = array_map(fn($r) => [$r['StaffNo'], $r['StaffNo'].' — '.$r['L']], 
     <?php if (!empty($errors['DoctorStaffNo'])): ?><span class="error"><?= h($errors['DoctorStaffNo']) ?></span><?php endif ?>
   </label>
   <label>Date Admitted
-    <input type="date" name="DateAdmitted" value="<?= h(as_date($row['DateAdmitted'] ?? null) ?? '') ?>">
+    <input type="date" name="DateAdmitted" value="<?= h(as_date($row['DateAdmitted'] ?? null) ?? '') ?>" max="<?= h($today) ?>">
     <?php if (!empty($errors['DateAdmitted'])): ?><span class="error"><?= h($errors['DateAdmitted']) ?></span><?php endif ?>
   </label>
   <p style="margin-top:16px;"><button class="btn">Save</button> <a class="btn-secondary" href="list.php">Cancel</a></p>

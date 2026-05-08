@@ -157,6 +157,18 @@ function validate_patient(array $in): array {
             $errors['BedNo'] = 'Bed must be on the selected ward';
         }
     }
+
+    $today = date('Y-m-d');
+    if (!$e4 && $dob > $today) {
+        $errors['DOB'] = 'DOB cannot be in the future';
+    }
+    if (!$e10 && $da !== null && $da > $today) {
+        $errors['DateAdmitted'] = 'Date Admitted cannot be in the future';
+    }
+    if (!$e4 && !$e10 && $da !== null && $da < $dob) {
+        $errors['DateAdmitted'] = 'Date Admitted cannot be before DOB';
+    }
+
     return [['PatientNo' => $id, 'FName' => $fn, 'LName' => $ln, 'DOB' => $dob, 'Address' => $ad,
              'WardName' => $wd, 'CareUnitNo' => $cu, 'BedNo' => $bd, 'DoctorStaffNo' => $dr,
              'DateAdmitted' => $da], $errors];
