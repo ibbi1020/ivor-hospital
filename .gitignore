@@ -6,3 +6,10 @@ __pycache__/
 .idea/
 .vscode/
 .playwright-mcp/
+
+# Course lecture slides (not project deliverables)
+Lec_*.ppt
+Lec_*.pptx
+
+# Submission archive (rebuilt on demand)
+ivor-hospital-m3.zip
